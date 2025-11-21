@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=IM+Fell+English+SC&display=swap');
+
+:root{
+  --bg:#0b1020;
+  --parchment:#f5eddc;
+  --accent:#b0894a;
+  --muted:#d8c9b0;
+}
+
+/* twinkling stars */
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.star{position:absolute;border-radius:50%;background:rgba(255,255,255,0.9);opacity:0.0;animation:twinkle 6s infinite ease-in-out;}
+@keyframes twinkle{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%;margin:0;overflow:hidden;}
+body{
+  font-family: 'IM Fell English SC', serif;
+  font-size: 20px;
+  background-size: cover;
+  background-attachment: fixed;
+  color: var(--muted);
+  background: radial-gradient(circle at center, #271640 0%, #000000 100%);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 0;
+  -webkit-font-smoothing:antialiased;
+}
+
+.app-root{max-width:1200px;margin:0 auto}
+
+
+.parchment-box{
+  background:linear-gradient(180deg, rgba(255,250,240,0.98), rgba(245,235,218,0.96));
+  color:#26211a;
+  padding:28px;
+  border-radius:12px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.6);
+  width:760px;
+  text-align:left;
+}
+.title{font-family:'Cinzel', serif;font-size:28px;color:var(--accent);text-align:center;margin-bottom:8px}
+
+.magic-btn{
+  font-family: 'Cinzel', serif;
+  padding: 10px 16px;
+  border: 2px solid #b89b5e;
+  background: #f7e9c5;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+/* Chapters layout */
+.chap-nav{display:flex;gap:8px;justify-content:center;align-items:center;margin-bottom:12px;padding-top:20px;flex-wrap:wrap}
+.chap-nav button{padding:6px 10px;border-radius:6px;border:none;background:#3f2b18;color:#fff;cursor:pointer}
+.chap-nav button:disabled{opacity:0.5;cursor:not-allowed}
+
+.chapter-area{background:rgba(0,0,0,0.04);padding:18px;border-radius:8px}
+.chapter{padding:14px}
+.room-area{position:relative;min-height:340px;background:linear-gradient(180deg,#fff8e8,#f5eddc);border-radius:8px;padding:12px;overflow:hidden}
+.room-scene{position:relative;height:320px}
+.draggable-item{cursor:grab}
+.draggable-item img{display:block}
+
+/* chapter specifics */
+.scroll-graphic{font-size:28px}
+.envelope-found{font-size:28px}
+
+.chapters-wrapper button:hover {
+  transform: scale(1.2);
+}
+.chapters-wrapper button.active {
+  background-color: var(--parchment);        
+  color: #000;
+  transform: scale(1.3);
+  box-shadow: 0 0 15px var(--muted);
+}
+.chapters-wrapper button.completed {
+  background-color: var(--accent);       
+  color: black;
+  font-weight: bold;
+}
+
+/* small responsiveness */
+@media(max-width:900px){
+  .parchment-box{width:92%}
+  .room-area{padding:8px}
+}
